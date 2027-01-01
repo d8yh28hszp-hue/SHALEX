@@ -47,7 +47,7 @@ header{position:sticky;top:0;background:#0f172a;z-index:10}
 </div>
 
 <script>
-
+let selectedImage = null;
 document.getElementById("photo").onchange = function(e) {
   const file = e.target.files[0];
   if (!file) return;
