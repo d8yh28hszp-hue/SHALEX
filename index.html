@@ -127,9 +127,7 @@ async function talk() {
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({ url, body })
 });
-      body: JSON.stringify(body)
-    });
-
+  
     const data = await response.json();
     document.getElementById("loading").remove();
     console.log(data);
