@@ -47,7 +47,6 @@ header{position:sticky;top:0;background:#0f172a;z-index:10}
 </div>
 
 <script>
-const API_KEY = "AQ.Ab8RN6LR7HvOnEKTrJVLnxEkVt5hocNonE9sHC3RvaP43DoUtg";let selectedImage = null;
 
 document.getElementById("photo").onchange = function(e) {
   const file = e.target.files[0];
@@ -123,12 +122,11 @@ async function talk() {
       };
     }
 
-    const response = await fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": API_KEY
-      },
+  const response = await fetch("/api/gemini", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ url, body })
+});
       body: JSON.stringify(body)
     });
 
